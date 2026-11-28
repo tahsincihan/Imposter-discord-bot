@@ -1,8 +1,8 @@
 # Imposter Discord Bot
 
-A Discord bot for playing an imposter-style party game. Everyone in a voice channel gets a secret word — except one person (the imposter) who only gets a vague hint. Players discuss and vote to find the imposter.
+A Discord party game bot with multiple games — all played in a voice channel. Assign secret words, hunt down imposters, and figure out who (or what) you are.
 
-Two game modes are available: **Footballer** (famous players) and **General** (random everyday words).
+Type `!help` in Discord to see all commands.
 
 ---
 
@@ -57,31 +57,50 @@ python main.py
 
 ---
 
-## How to Play
+## Games
 
-1. **Join a voice channel** with at least one other person (max 10 players)
-2. In any text channel, type `!football` (famous footballers) or `!general` (random everyday words)
-3. Each player receives a **DM** with their secret word — except the imposter, who only gets a vague hint
-4. The bot announces who goes first and posts a **numbered voting list**
-5. Players take turns describing their word without saying it directly — the imposter tries to blend in
-6. When ready, react to the voting message with the number of the player you suspect
-7. Type `!reveal` to count votes and unmask the imposter
+### 🕵️ Imposter
+
+Everyone gets the same secret word — except one person (the imposter) who only gets a vague hint. Players take turns describing their word without saying it. Vote to find the imposter.
+
+| Command | Description |
+|---|---|
+| `!imposter` | Start a game with random everyday words |
+| `!imposterfoot` | Start a game with famous footballers |
+| `!reveal` | Count votes and reveal the imposter |
+
+**How to play:**
+1. Join a voice channel with at least one other person (max 10)
+2. Type `!imposter` or `!imposterfoot`
+3. Each player gets a **DM** with their secret word — the imposter gets only a vague hint
+4. Take turns describing your word without saying it directly
+5. React to the voting message with the number of the player you suspect
+6. Type `!reveal` to count votes and unmask the imposter
 
 ---
 
-## Commands
+### 🌟 Guess Who
 
-| Command      | Description                                       |
-|--------------|---------------------------------------------------|
-| `!football`  | Start a game using famous footballers as the word |
-| `!general`   | Start a game using random everyday words          |
-| `!reveal`    | Count votes and reveal the imposter               |
+Everyone gets secretly assigned something — a celebrity, an animal, a food, an object, and more. You can see what everyone else is, but not your own. Ask yes/no questions in VC to figure out what you are. First to guess correctly wins!
+
+| Command | Description |
+|---|---|
+| `!guesswho` | Start a game — everyone gets a secret assignment |
+| `!uncover @player` | Reveal a specific player's assignment publicly |
+| `!allwords` | Reveal everyone's assignment and end the game |
+
+**How to play:**
+1. Join a voice channel with at least one other person
+2. Type `!guesswho`
+3. Each player gets a **DM** showing what everyone else is — but not themselves
+4. Take turns asking yes/no questions out loud in VC
+5. When you think you know, say it out loud — use `!uncover @player` to confirm, or `!allwords` to end the game
 
 ---
 
 ## Notes
 
 - All players must be in the same voice channel when the game starts
-- Players must have **DMs enabled** — the bot sends secret words privately
-- Only one game can be active per text channel at a time
-- Votes are counted by number emoji reactions (1️⃣ through 🔟)
+- Players must have **DMs enabled** — the bot sends secret assignments privately
+- Only one game per type can be active per text channel at a time
+- Type `!help` for a quick command reference in Discord
